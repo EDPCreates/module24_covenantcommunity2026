@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2.4 · Session 1 · Covenant Community in Ministry</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #1a1a1c;
+    --charcoal-mid: #252527;
+    --charcoal-soft: #2e2e30;
+    --gold: #c49c55;
+    --gold-dim: #8a6d38;
+    --gold-pale: #e8d5a8;
+    --linen: #f5f0e8;
+    --linen-dark: #ede6d8;
+    --cream: #faf7f2;
+    --text-dark: #1a1a1c;
+    --text-body: #3a3530;
+    --text-muted: #7a6e60;
+    --text-light: #a09080;
+    --white: #ffffff;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --radius: 4px;
+    --radius-lg: 10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── PROGRESS BAR ───────────────────────────── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--gold);
+    width: 0%;
+    transition: width 0.2s ease;
+    z-index: 1000;
+  }
+
+  /* ── NAV ───────────────────────────────────── */
+  nav {
+    position: sticky;
+    top: 0;
+    background: var(--charcoal);
+    z-index: 100;
+    border-bottom: 1px solid var(--charcoal-soft);
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: color 0.15s, background 0.15s;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--gold);
+    background: rgba(196,156,85,0.08);
+  }
+
+  /* ── COVER ──────────────────────────────────── */
+  .cover {
+    background: var(--charcoal);
+    padding: 80px 32px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: 'COVENANT';
+    position: absolute;
+    font-family: var(--serif);
+    font-size: clamp(100px, 18vw, 220px);
+    font-weight: 600;
+    color: rgba(255,255,255,0.03);
+    top: 50%;
+    right: -20px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+
+  .cover-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .cover-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .cover-eyebrow-line {
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .cover-eyebrow span {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .cover h1 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .cover h1 em {
+    font-style: italic;
+    color: var(--gold-pale);
+  }
+
+  .cover-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 24px 0;
+  }
+
+  .cover-tagline {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 40px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .cover-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .cover-meta-item .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+
+  .cover-meta-item .value {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── SECTION PROGRESS TRACKER ──────────────── */
+  .tracker {
+    background: var(--linen);
+    border-bottom: 1px solid var(--linen-dark);
+    padding: 20px 32px;
+    position: sticky;
+    top: 52px;
+    z-index: 90;
+  }
+
+  .tracker-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    align-items: center;
+  }
+
+  .tracker-part {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border-right: 1px solid var(--linen-dark);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .tracker-part:first-child { padding-left: 0; }
+  .tracker-part:last-child { border-right: none; }
+  .tracker-part:hover { opacity: 0.75; }
+
+  .tracker-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--linen-dark);
+    border: 1.5px solid var(--linen-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: all 0.25s;
+  }
+
+  .tracker-part.complete .tracker-num {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--gold);
+  }
+
+  .tracker-part.active .tracker-num {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--charcoal);
+  }
+
+  .tracker-info { min-width: 0; }
+
+  .tracker-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+
+  .tracker-status {
+    font-size: 10px;
+    color: var(--text-light);
+    display: block;
+  }
+
+  /* ── MAIN CONTENT ───────────────────────────── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  /* ── SECTION HEADERS ────────────────────────── */
+  .section-header {
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--linen-dark);
+    margin-bottom: 48px;
+  }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-eyebrow-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .section-eyebrow-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+  }
+
+  .section-eyebrow-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  .section-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-header p {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 580px;
+    line-height: 1.7;
+  }
+
+  /* ── MODEL CARDS ────────────────────────────── */
+  .model-card {
+    background: var(--white);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 32px;
+    transition: box-shadow 0.2s;
+  }
+
+  .model-card:hover {
+    box-shadow: 0 4px 24px rgba(26,26,28,0.08);
+  }
+
+  .model-card-header {
+    background: var(--charcoal);
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .model-num {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 400;
+    color: rgba(196,156,85,0.25);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -4px;
+  }
+
+  .model-header-text {}
+
+  .model-ref {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 4px;
+  }
+
+  .model-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .model-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  .model-card-body {
+    padding: 28px;
+  }
+
+  .model-card-body p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-body);
+    margin-bottom: 16px;
+  }
+
+  .model-card-body p:last-child { margin-bottom: 0; }
+
+  /* ── PRINCIPLE CALLOUT ──────────────────────── */
+  .principle {
+    background: var(--charcoal);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 22px;
+    margin: 22px 0;
+  }
+
+  .principle-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 8px;
+  }
+
+  .principle p {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--gold-pale) !important;
+    line-height: 1.45;
+    margin: 0 !important;
+  }
+
+  /* ── REFLECTION INPUT ───────────────────────── */
+  .reflection-block {
+    background: var(--linen);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-top: 20px;
+  }
+
+  .reflection-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .reflection-icon {
+    width: 20px;
+    height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .reflection-icon svg {
+    width: 11px;
+    height: 11px;
+    fill: var(--charcoal);
+  }
+
+  .reflection-label span {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .reflection-question {
+    font-size: 14px;
+    color: var(--text-body);
+    margin-bottom: 12px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  textarea.response-field {
+    width: 100%;
+    min-height: 80px;
+    background: var(--white);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text-dark);
+    resize: vertical;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+    line-height: 1.6;
+  }
+
+  textarea.response-field:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(196,156,85,0.12);
+  }
+
+  textarea.response-field::placeholder { color: var(--text-light); }
+
+  .response-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .response-single-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: block;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── SUMMARY TABLE ──────────────────────────── */
+  .models-summary {
+    background: var(--white);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .models-summary-header {
+    background: var(--charcoal);
+    padding: 16px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 16px;
+  }
+
+  .models-summary-header span {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+
+  .models-summary-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 16px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--linen);
+    align-items: start;
+    transition: background 0.15s;
+  }
+
+  .models-summary-row:last-child { border-bottom: none; }
+  .models-summary-row:hover { background: var(--linen); }
+
+  .summary-model {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .summary-role {
+    display: inline-block;
+    background: var(--charcoal);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .summary-principle {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  /* ── ACCOUNTABILITY TIERS ───────────────────── */
+  .tiers { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+
+  .tier-card {
+    background: var(--white);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 72px 1fr;
+  }
+
+  .tier-num-col {
+    background: var(--charcoal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+  }
+
+  .tier-num-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 4px;
+  }
+
+  .tier-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: rgba(196,156,85,0.3);
+    line-height: 1;
+  }
+
+  .tier-body { padding: 20px 24px; }
+
+  .tier-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .tier-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+
+  .tier-question {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--gold-dim);
+    background: rgba(196,156,85,0.08);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── ACCOUNTABILITY AUDIT ───────────────────── */
+  .audit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .audit-item {
+    background: var(--white);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+  }
+
+  .audit-item-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .audit-tier-badge {
+    background: var(--charcoal);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  .audit-tier-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .audit-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .audit-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .audit-field textarea {
+    width: 100%;
+    min-height: 64px;
+    background: var(--linen);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text-dark);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    line-height: 1.5;
+  }
+
+  .audit-field textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(196,156,85,0.12);
+  }
+
+  .audit-field textarea::placeholder { color: var(--text-light); }
+
+  /* ── ACCOUNTABILITY CLARIFIED ───────────────── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .compare-col {
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+  }
+
+  .compare-col.not {
+    background: rgba(26,26,28,0.04);
+    border: 1px solid var(--linen-dark);
+  }
+
+  .compare-col.is {
+    background: var(--charcoal);
+    border: 1px solid var(--charcoal-soft);
+  }
+
+  .compare-col-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .compare-col.not .compare-col-title { color: var(--text-muted); }
+  .compare-col.is .compare-col-title { color: var(--gold); }
+
+  .compare-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .compare-items li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .compare-col.not .compare-items li { color: var(--text-muted); }
+  .compare-col.is .compare-items li { color: rgba(255,255,255,0.75); }
+
+  .compare-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 14px;
+  }
+
+  /* ── NETWORK RELATIONSHIPS ──────────────────── */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .role-card {
+    background: var(--white);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .role-card:hover { box-shadow: 0 4px 20px rgba(26,26,28,0.07); }
+
+  .role-card-top {
+    background: var(--charcoal);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .role-icon-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(196,156,85,0.15);
+    border: 1px solid rgba(196,156,85,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .role-icon-circle svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .role-num { font-family: var(--serif); font-size: 22px; color: var(--gold); }
+  .role-name { font-size: 13px; font-weight: 500; color: var(--white); letter-spacing: 0.04em; }
+
+  .role-card-body { padding: 16px 20px; }
+
+  .role-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  /* ── NETWORK AUDIT TABLE ────────────────────── */
+  .network-audit {
+    background: var(--white);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .audit-table-header {
+    background: var(--charcoal);
+    display: grid;
+    grid-template-columns: 120px 1fr 180px 1fr;
+    gap: 0;
+    padding: 12px 20px;
+  }
+
+  .audit-table-header span {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+
+  .audit-table-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 180px 1fr;
+    gap: 0;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--linen);
+    align-items: start;
+    transition: background 0.15s;
+  }
+
+  .audit-table-row:last-child { border-bottom: none; }
+  .audit-table-row:hover { background: var(--linen); }
+
+  .audit-role-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dark);
+    padding-top: 8px;
+  }
+
+  .audit-table-row input[type="text"] {
+    width: 100%;
+    background: var(--linen);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius);
+    padding: 7px 10px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    margin-right: 12px;
+  }
+
+  .audit-table-row input[type="text"]:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(196,156,85,0.12);
+  }
+
+  .audit-table-row input::placeholder { color: var(--text-light); }
+
+  .status-select {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-right: 12px;
+  }
+
+  .status-radio {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+
+  .status-radio input[type="radio"] {
+    accent-color: var(--gold);
+    width: 13px;
+    height: 13px;
+    cursor: pointer;
+  }
+
+  .status-radio span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ── PRINCIPLES LIST ────────────────────────── */
+  .principles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .principle-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    transition: border-color 0.2s;
+  }
+
+  .principle-item:hover { border-color: var(--gold-dim); }
+
+  .principle-item-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    color: rgba(196,156,85,0.3);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 28px;
+  }
+
+  .principle-item-text {
+    font-size: 15px;
+    color: var(--text-body);
+    line-height: 1.6;
+    padding-top: 4px;
+  }
+
+  /* ── CHECKLIST ──────────────────────────────── */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 48px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--white);
+    border: 1px solid var(--linen-dark);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .check-item:hover { border-color: var(--gold-dim); }
+  .check-item.checked { background: var(--linen); border-color: var(--gold-dim); }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--linen-dark);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+  }
+
+  .check-box svg {
+    width: 12px;
+    height: 12px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .check-item.checked .check-box svg { opacity: 1; }
+
+  .check-text {
+    font-size: 14px;
+    color: var(--text-body);
+    line-height: 1.6;
+    transition: color 0.2s;
+  }
+
+  .check-item.checked .check-text {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--text-light);
+  }
+
+  /* ── SAVE BAR ───────────────────────────────── */
+  .save-bar {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    gap: 10px;
+    z-index: 200;
+  }
+
+  .save-btn {
+    background: var(--charcoal);
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+    border-radius: var(--radius-lg);
+    padding: 10px 20px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .save-btn:hover { background: var(--charcoal-soft); }
+
+  .save-btn.primary {
+    background: var(--gold);
+    color: var(--charcoal);
+    border-color: var(--gold);
+  }
+
+  .save-btn.primary:hover { background: var(--gold-pale); }
+
+  .save-notice {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.6);
+    border: 1px solid var(--charcoal-soft);
+    border-radius: var(--radius-lg);
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+
+  .save-notice.show { display: flex; }
+
+  /* ── SPOUSAL NOTE ───────────────────────────── */
+  .note-block {
+    background: rgba(196,156,85,0.06);
+    border: 1px solid rgba(196,156,85,0.2);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: 18px 22px;
+    margin-bottom: 32px;
+  }
+
+  .note-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 6px;
+  }
+
+  .note-block p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ──────────────────────────────────── */
+  footer {
+    background: var(--charcoal);
+    padding: 36px 32px;
+    margin-top: 80px;
+  }
+
+  .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-left { }
+
+  .footer-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .footer-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-right {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    text-align: right;
+  }
+
+  /* ── DIVIDER ────────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: var(--linen-dark);
+    margin: 48px 0;
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .cover { padding: 48px 20px 52px; }
+    main { padding: 0 20px 60px; }
+    .roles-grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .audit-fields { grid-template-columns: 1fr; }
+    .audit-table-header,
+    .audit-table-row { grid-template-columns: 1fr; }
+    .response-row { grid-template-columns: 1fr; }
+    .tracker-info { display: none; }
+    .models-summary-header,
+    .models-summary-row { grid-template-columns: 1fr; }
+    .tier-card { grid-template-columns: 52px 1fr; }
+    footer { padding: 28px 20px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">MTP · Module 2.4</span>
+    <ul class="nav-links">
+      <li><a href="#part1" class="nav-link">Part 1</a></li>
+      <li><a href="#part2" class="nav-link">Part 2</a></li>
+      <li><a href="#part3" class="nav-link">Part 3</a></li>
+      <li><a href="#principles" class="nav-link">Principles</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- COVER -->
+<header class="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">
+      <div class="cover-eyebrow-line"></div>
+      <span>Salt and Light Fellowship · Ministerial Training Program</span>
+    </div>
+    <h1>Covenant <em>Community</em><br>in Ministry</h1>
+    <div class="cover-rule"></div>
+    <p class="cover-tagline">No Minister Is an Island.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <span class="label">Module</span>
+        <span class="value">2.4 · Session 1</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="label">Phase</span>
+        <span class="value">2 — Spiritual & Personal Formation</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="label">Format</span>
+        <span class="value">Virtual Session · 3 Hours</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION TRACKER -->
+<div class="tracker" id="tracker">
+  <div class="tracker-inner">
+    <div class="tracker-part active" id="tp1" onclick="location.href='#part1'">
+      <div class="tracker-num">1</div>
+      <div class="tracker-info">
+        <span class="tracker-title">Theology of Together</span>
+        <span class="tracker-status">Biblical Models</span>
+      </div>
+    </div>
+    <div class="tracker-part" id="tp2" onclick="location.href='#part2'">
+      <div class="tracker-num">2</div>
+      <div class="tracker-info">
+        <span class="tracker-title">Structure of Accountability</span>
+        <span class="tracker-status">Salt &amp; Light Framework</span>
+      </div>
+    </div>
+    <div class="tracker-part" id="tp3" onclick="location.href='#part3'">
+      <div class="tracker-num">3</div>
+      <div class="tracker-info">
+        <span class="tracker-title">Personal Support Network</span>
+        <span class="tracker-status">Four Relationships</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- PART 1 -->
+  <!-- ════════════════════════════════════════════ -->
+  <div id="part1">
+    <div class="section-header">
+      <div class="section-eyebrow">
+        <span class="section-eyebrow-num">Part 1</span>
+        <div class="section-eyebrow-dot"></div>
+        <span class="section-eyebrow-label">The Theology of Together</span>
+      </div>
+      <h2>Three Biblical Models of<br>Ministry Community</h2>
+      <p>Ministry was not designed to be done alone. The biblical record demonstrates this at every turn. Three models anchor our theology of covenant community.</p>
+    </div>
+
+    <!-- MODEL 1 -->
+    <div class="model-card">
+      <div class="model-card-header">
+        <div class="model-num">01</div>
+        <div class="model-header-text">
+          <p class="model-ref">Exodus 18:13–27</p>
+          <p class="model-title">Moses & Jethro</p>
+          <p class="model-subtitle">The Gift of Outside Eyes</p>
+        </div>
+      </div>
+      <div class="model-card-body">
+        <p>Moses was faithful, gifted, and called — and he was headed toward collapse. Not because he was unfaithful, but because he was doing the work alone, without anyone positioned to speak into what he could not see from inside his own situation.</p>
+        <p>Jethro was not Moses's peer. He was his father-in-law — an outsider with a family connection and the distance to see clearly. One day of observation was enough for Jethro to name the pattern, propose a solution, and release Moses to decide.</p>
+        <div class="principle">
+          <div class="principle-label">The Principle</div>
+          <p>You cannot see what you are standing in.</p>
+        </div>
+        <p style="font-size:14px; color:var(--text-muted); margin-top:14px;">The intimacy that makes you effective in ministry can also blind you to its limits. You need at least one person outside your situation — not under your covering, not on your staff, not in your congregation — who has earned the right to speak and will actually use it.</p>
+        <div class="reflection-block">
+          <div class="reflection-label">
+            <div class="reflection-icon"><svg viewBox="0 0 12 12"><path d="M6 1v5M6 9v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div>
+            <span>Reflection</span>
+          </div>
+          <p class="reflection-question">Who is your Jethro right now? Someone with outside eyes on your ministry — not inside your situation, but close enough to your life to speak?</p>
+          <textarea class="response-field" id="jethro-response" placeholder="Write your response here…" oninput="autosave()"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODEL 2 -->
+    <div class="model-card">
+      <div class="model-card-header">
+        <div class="model-num">02</div>
+        <div class="model-header-text">
+          <p class="model-ref">1 Samuel 18:1–4 · 20:16–17 · 23:16–18</p>
+          <p class="model-title">David & Jonathan</p>
+          <p class="model-subtitle">Covenant in the Crucible</p>
+        </div>
+      </div>
+      <div class="model-card-body">
+        <p>Their friendship was not born in comfort. It was forged under pressure. Jonathan was the crown prince; David was the upstart his father feared. Alignment with David cost Jonathan something. He aligned anyway.</p>
+        <p>The most quietly powerful verse in their story: Jonathan went to David at Horesh and helped him find strength in God. Jonathan did not just show up — he pointed David back to the One who could actually carry him.</p>
+        <div class="principle">
+          <div class="principle-label">The Principle</div>
+          <p>Real peers show up when alignment with you costs them something.</p>
+        </div>
+        <p style="font-size:14px; color:var(--text-muted); margin-top:14px;">Covenant community is not the people who support you when it's easy. It is the person who travels to your wilderness when you cannot make it out.</p>
+        <div class="reflection-block">
+          <div class="reflection-label">
+            <div class="reflection-icon"><svg viewBox="0 0 12 12"><path d="M6 1v5M6 9v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div>
+            <span>Reflection</span>
+          </div>
+          <p class="reflection-question">Who is your Jonathan right now? A peer who walks with you — in your season, without pretense — and who will show up when it costs them?</p>
+          <textarea class="response-field" id="jonathan-response" placeholder="Write your response here…" oninput="autosave()"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODEL 3 -->
+    <div class="model-card">
+      <div class="model-card-header">
+        <div class="model-num">03</div>
+        <div class="model-header-text">
+          <p class="model-ref">2 Timothy 1:1–7 · Philippians 2:19–22</p>
+          <p class="model-title">Paul & Timothy</p>
+          <p class="model-subtitle">Intentional Generational Investment</p>
+        </div>
+      </div>
+      <div class="model-card-body">
+        <p>Paul did not have a biological son in Timothy — he had a deliberate disciple. Timothy proved himself in the field, serving as a son with his father in the work of the gospel. This relationship was built over years of proximity, investment, correction, and commissioning.</p>
+        <p>Notably, Timothy was imperfect. He struggled with fear and timidity. Paul named it — and kept investing. He did not abandon an imperfect mentee.</p>
+        <div class="principle">
+          <div class="principle-label">The Principle</div>
+          <p>Mentorship is not admiration from a distance. It is intentional investment in proximity.</p>
+        </div>
+        <div class="reflection-block">
+          <div class="reflection-label">
+            <div class="reflection-icon"><svg viewBox="0 0 12 12"><path d="M6 1v5M6 9v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div>
+            <span>Reflection</span>
+          </div>
+          <p class="reflection-question">Who is your Paul right now? And who is your Timothy? Not a category — a name.</p>
+          <div class="response-row">
+            <div>
+              <span class="response-single-label">My Paul</span>
+              <textarea class="response-field" id="paul-response" placeholder="Name…" style="min-height:60px" oninput="autosave()"></textarea>
+            </div>
+            <div>
+              <span class="response-single-label">My Timothy</span>
+              <textarea class="response-field" id="timothy-response" placeholder="Name…" style="min-height:60px" oninput="autosave()"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY TABLE -->
+    <div class="models-summary">
+      <div class="models-summary-header">
+        <span>Model</span>
+        <span>Relationship</span>
+        <span>Core Principle</span>
+      </div>
+      <div class="models-summary-row">
+        <span class="summary-model">Moses &amp; Jethro</span>
+        <span><span class="summary-role">Outside Voice</span></span>
+        <span class="summary-principle">You cannot see what you are standing in.</span>
+      </div>
+      <div class="models-summary-row">
+        <span class="summary-model">David &amp; Jonathan</span>
+        <span><span class="summary-role">Covenant Peer</span></span>
+        <span class="summary-principle">Real peers show up when it costs them.</span>
+      </div>
+      <div class="models-summary-row">
+        <span class="summary-model">Paul &amp; Timothy</span>
+        <span><span class="summary-role">Generational Mentor</span></span>
+        <span class="summary-principle">Intentional investment in proximity.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- PART 2 -->
+  <!-- ════════════════════════════════════════════ -->
+  <div id="part2">
+    <div class="section-header">
+      <div class="section-eyebrow">
+        <span class="section-eyebrow-num">Part 2</span>
+        <div class="section-eyebrow-dot"></div>
+        <span class="section-eyebrow-label">The Structure of Accountability</span>
+      </div>
+      <h2>Salt and Light Fellowship's<br>Accountability Architecture</h2>
+      <p>Accountability without structure is intention. Structure is what makes intention sustainable under pressure.</p>
+    </div>
+
+    <!-- TIERS -->
+    <div class="tiers">
+      <div class="tier-card">
+        <div class="tier-num-col">
+          <span class="tier-num-label">Tier</span>
+          <span class="tier-num">1</span>
+        </div>
+        <div class="tier-body">
+          <p class="tier-title">Presiding Bishop &amp; Episcopal Leadership</p>
+          <p class="tier-desc">Doctrinal, pastoral, and missional oversight. This is the covenantal covering that every minister under this fellowship has agreed to receive.</p>
+          <span class="tier-question">Key question: Am I in relationship?</span>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-num-col">
+          <span class="tier-num-label">Tier</span>
+          <span class="tier-num">2</span>
+        </div>
+        <div class="tier-body">
+          <p class="tier-title">Peer Cohort — Your MTP Class</p>
+          <p class="tier-desc">Lateral accountability among ministers in the same season of formation. This cohort was not assembled accidentally. It is a designed accountability community.</p>
+          <span class="tier-question">Key question: Am I letting this function as designed?</span>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-num-col">
+          <span class="tier-num-label">Tier</span>
+          <span class="tier-num">3</span>
+        </div>
+        <div class="tier-body">
+          <p class="tier-title">Local Ministry Context</p>
+          <p class="tier-desc">Accountability within your specific place of ministry — your deacon board, elder team, lay leadership. This tier is often the least structured, which makes it the most vulnerable.</p>
+          <span class="tier-question">Key question: Who speaks truth inside my church?</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNTABILITY CLARIFIED -->
+    <div class="compare-grid">
+      <div class="compare-col not">
+        <div class="compare-col-title">
+          <span style="font-size:16px">✕</span> Accountability is NOT
+        </div>
+        <ul class="compare-items">
+          <li><span class="compare-icon">—</span>Interrogation or demand for a detailed report</li>
+          <li><span class="compare-icon">—</span>Micromanagement of decisions from a distance</li>
+          <li><span class="compare-icon">—</span>Distrust dressed in spiritual language</li>
+        </ul>
+      </div>
+      <div class="compare-col is">
+        <div class="compare-col-title">
+          <span style="font-size:16px; color:var(--gold)">✓</span> Accountability IS
+        </div>
+        <ul class="compare-items">
+          <li><span class="compare-icon" style="color:var(--gold)">—</span>A covenant between people who care about the same outcome</li>
+          <li><span class="compare-icon" style="color:var(--gold)">—</span>The commitment that asks: "Do I have people who tell me the truth?"</li>
+          <li><span class="compare-icon" style="color:var(--gold)">—</span>An act of love, not an act of control</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="principle" style="margin-bottom:40px">
+      <div class="principle-label">Remember This</div>
+      <p>The minister who resists accountability is not protecting their freedom. They are protecting their blind spots.</p>
+    </div>
+
+    <!-- ACCOUNTABILITY AUDIT -->
+    <div class="audit-grid">
+      <div class="audit-item">
+        <div class="audit-item-header">
+          <span class="audit-tier-badge">Tier 1</span>
+          <span class="audit-tier-name">Episcopal / Covering</span>
+        </div>
+        <div class="audit-fields">
+          <div class="audit-field">
+            <label>Where I currently receive it</label>
+            <textarea id="t1-current" placeholder="Be specific…" oninput="autosave()"></textarea>
+          </div>
+          <div class="audit-field">
+            <label>Where the gaps are</label>
+            <textarea id="t1-gaps" placeholder="Name the honest gap…" oninput="autosave()"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-item-header">
+          <span class="audit-tier-badge">Tier 2</span>
+          <span class="audit-tier-name">Peer Cohort</span>
+        </div>
+        <div class="audit-fields">
+          <div class="audit-field">
+            <label>Where I currently receive it</label>
+            <textarea id="t2-current" placeholder="Be specific…" oninput="autosave()"></textarea>
+          </div>
+          <div class="audit-field">
+            <label>Where the gaps are</label>
+            <textarea id="t2-gaps" placeholder="Name the honest gap…" oninput="autosave()"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-item-header">
+          <span class="audit-tier-badge">Tier 3</span>
+          <span class="audit-tier-name">Local Ministry</span>
+        </div>
+        <div class="audit-fields">
+          <div class="audit-field">
+            <label>Where I currently receive it</label>
+            <textarea id="t3-current" placeholder="Be specific…" oninput="autosave()"></textarea>
+          </div>
+          <div class="audit-field">
+            <label>Where the gaps are</label>
+            <textarea id="t3-gaps" placeholder="Name the honest gap…" oninput="autosave()"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- PART 3 -->
+  <!-- ════════════════════════════════════════════ -->
+  <div id="part3">
+    <div class="section-header">
+      <div class="section-eyebrow">
+        <span class="section-eyebrow-num">Part 3</span>
+        <div class="section-eyebrow-dot"></div>
+        <span class="section-eyebrow-label">Personal Support Network</span>
+      </div>
+      <h2>Four Relationships Every<br>Minister Must Cultivate</h2>
+      <p>This is not about building a support infrastructure. It is about knowing who you are in relation to others — and who they are to you. These four relationships define not what you do in community, but who you are in it. No single person can be all four to you.</p>
+    </div>
+
+    <!-- RELATIONSHIP CARDS -->
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-card-top">
+          <div class="role-icon-circle">
+            <svg viewBox="0 0 16 16"><path d="M8 1a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM2 14c0-3 2-5 6-5s6 2 6 5"/></svg>
+          </div>
+          <div>
+            <p class="role-num">1</p>
+            <p class="role-name">YOUR MENTOR</p>
+          </div>
+        </div>
+        <div class="role-card-body">
+          <p class="role-desc">Someone whose life has gone further down the road you are walking. You are not looking for an expert — you are looking for a person whose character you want to carry. They do not manage you. They walk with you toward who you are becoming.</p>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-card-top">
+          <div class="role-icon-circle">
+            <svg viewBox="0 0 16 16"><path d="M5 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM11 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM1 14c0-2.5 1.8-4 4-4M15 14c0-2.5-1.8-4-4-4M7 14c0-2 1-3 4-3"/></svg>
+          </div>
+          <div>
+            <p class="role-num">2</p>
+            <p class="role-name">YOUR PEER</p>
+          </div>
+        </div>
+        <div class="role-card-body">
+          <p class="role-desc">Someone who is in the same wilderness you are in. Not ahead of you, not behind you — beside you. This person knows you without the performance. They do not need you to have it together. They are simply with you, and you are with them.</p>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-card-top">
+          <div class="role-icon-circle">
+            <svg viewBox="0 0 16 16"><path d="M8 1a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM4 14c0-2.5 1.5-4 4-4s4 1.5 4 4M11 5l2 2-2 2"/></svg>
+          </div>
+          <div>
+            <p class="role-num">3</p>
+            <p class="role-name">YOUR MENTEE</p>
+          </div>
+        </div>
+        <div class="role-card-body">
+          <p class="role-desc">Someone who is, in part, becoming who they are because of who you are. This is not a program you run — it is a person you accompany. You are already shaping someone. The question is whether you are present enough to know it.</p>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-card-top">
+          <div class="role-icon-circle">
+            <svg viewBox="0 0 16 16"><path d="M8 2c0 0-4 3-4 7a4 4 0 0 0 8 0c0-4-4-7-4-7zM6 11s.5 1.5 2 1.5"/></svg>
+          </div>
+          <div>
+            <p class="role-num">4</p>
+            <p class="role-name">YOUR INTERCESSOR</p>
+          </div>
+        </div>
+        <div class="role-card-body">
+          <p class="role-desc">Someone who carries you before God by name — not your title, not your ministry, but you. This relationship is built on the willingness to be known. Not to be managed or mentored or held accountable. Simply known, and prayed for.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NETWORK AUDIT TABLE -->
+    <div class="network-audit">
+      <div class="audit-table-header">
+        <span>Relationship</span>
+        <span>Name (be specific)</span>
+        <span>Status</span>
+        <span>Action needed</span>
+      </div>
+      <div class="audit-table-row">
+        <span class="audit-role-name">Your Mentor</span>
+        <div style="padding-right:16px"><input type="text" id="n-mentor-name" placeholder="First name…" oninput="autosave()"></div>
+        <div class="status-select">
+          <label class="status-radio"><input type="radio" name="s-mentor" value="active" onchange="autosave()"> <span>Active</span></label>
+          <label class="status-radio"><input type="radio" name="s-mentor" value="pursuing" onchange="autosave()"> <span>Pursuing</span></label>
+          <label class="status-radio"><input type="radio" name="s-mentor" value="needed" onchange="autosave()"> <span>Need to find</span></label>
+        </div>
+        <div><input type="text" id="n-mentor-action" placeholder="Next step…" oninput="autosave()"></div>
+      </div>
+      <div class="audit-table-row">
+        <span class="audit-role-name">Your Peer</span>
+        <div style="padding-right:16px"><input type="text" id="n-peer-name" placeholder="First name…" oninput="autosave()"></div>
+        <div class="status-select">
+          <label class="status-radio"><input type="radio" name="s-peer" value="active" onchange="autosave()"> <span>Active</span></label>
+          <label class="status-radio"><input type="radio" name="s-peer" value="pursuing" onchange="autosave()"> <span>Pursuing</span></label>
+          <label class="status-radio"><input type="radio" name="s-peer" value="needed" onchange="autosave()"> <span>Need to find</span></label>
+        </div>
+        <div><input type="text" id="n-peer-action" placeholder="Next step…" oninput="autosave()"></div>
+      </div>
+      <div class="audit-table-row">
+        <span class="audit-role-name">Your Mentee</span>
+        <div style="padding-right:16px"><input type="text" id="n-mentee-name" placeholder="First name…" oninput="autosave()"></div>
+        <div class="status-select">
+          <label class="status-radio"><input type="radio" name="s-mentee" value="active" onchange="autosave()"> <span>Active</span></label>
+          <label class="status-radio"><input type="radio" name="s-mentee" value="pursuing" onchange="autosave()"> <span>Pursuing</span></label>
+          <label class="status-radio"><input type="radio" name="s-mentee" value="needed" onchange="autosave()"> <span>Need to identify</span></label>
+        </div>
+        <div><input type="text" id="n-mentee-action" placeholder="Next step…" oninput="autosave()"></div>
+      </div>
+      <div class="audit-table-row">
+        <span class="audit-role-name">Your Intercessor</span>
+        <div style="padding-right:16px"><input type="text" id="n-inter-name" placeholder="First name…" oninput="autosave()"></div>
+        <div class="status-select">
+          <label class="status-radio"><input type="radio" name="s-inter" value="active" onchange="autosave()"> <span>Active</span></label>
+          <label class="status-radio"><input type="radio" name="s-inter" value="pursuing" onchange="autosave()"> <span>Pursuing</span></label>
+          <label class="status-radio"><input type="radio" name="s-inter" value="needed" onchange="autosave()"> <span>Need to ask</span></label>
+        </div>
+        <div><input type="text" id="n-inter-action" placeholder="Next step…" oninput="autosave()"></div>
+      </div>
+    </div>
+
+    <!-- SPOUSAL NOTE -->
+    <div class="note-block">
+      <p class="note-label">A Note on Spousal Support</p>
+      <p>A ministry spouse is a profound gift — and your spouse cannot be every relationship you need. When one person carries the weight of all four, the relationship buckles — not from lack of love, but from overload. The people in your life outside your marriage who know you deeply are not a threat to your marriage. They are part of what sustains it.</p>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- KEY PRINCIPLES -->
+  <!-- ════════════════════════════════════════════ -->
+  <div id="principles">
+    <div class="section-header" style="padding-bottom:32px">
+      <div class="section-eyebrow">
+        <span class="section-eyebrow-num">Summary</span>
+        <div class="section-eyebrow-dot"></div>
+        <span class="section-eyebrow-label">7 Principles from Today</span>
+      </div>
+      <h2>Key Principles</h2>
+    </div>
+
+    <div class="principles-list">
+      <div class="principle-item"><span class="principle-item-num">1</span><span class="principle-item-text">Isolation is not a virtue. It is a vulnerability.</span></div>
+      <div class="principle-item"><span class="principle-item-num">2</span><span class="principle-item-text">You cannot see what you are standing in.</span></div>
+      <div class="principle-item"><span class="principle-item-num">3</span><span class="principle-item-text">Real peers show up when alignment with you costs them something.</span></div>
+      <div class="principle-item"><span class="principle-item-num">4</span><span class="principle-item-text">Mentorship is not admiration from a distance. It is intentional investment in proximity.</span></div>
+      <div class="principle-item"><span class="principle-item-num">5</span><span class="principle-item-text">Accountability without structure is intention. Structure makes intention sustainable.</span></div>
+      <div class="principle-item"><span class="principle-item-num">6</span><span class="principle-item-text">The minister who resists accountability is not protecting freedom — they are protecting blind spots.</span></div>
+      <div class="principle-item"><span class="principle-item-num">7</span><span class="principle-item-text">You are already mentoring someone. The only question is whether you are doing it intentionally.</span></div>
+    </div>
+
+    <!-- NEXT STEPS CHECKLIST -->
+    <div class="section-header" style="padding-top:0; padding-bottom:28px">
+      <div class="section-eyebrow">
+        <span class="section-eyebrow-num">Before Next Session</span>
+      </div>
+      <h2>Your Assignment</h2>
+    </div>
+
+    <div class="checklist" id="checklist">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="check-text">Complete every row in your network audit with a specific name — not a category, a name.</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="check-text">Reach out to one person in each of the four relationships this week — not to perform, but to be present.</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="check-text">Contact at least one person from this MTP cohort — not about ministry business, but about community.</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <p class="footer-title">Module 2.4 — Community &amp; Accountability</p>
+      <p class="footer-sub">Salt and Light Fellowship of Churches · Ministerial Training Program · Phase 2</p>
+    </div>
+    <div class="footer-right">
+      <p>Developed by E. Derrik Porter</p>
+      <p>Spiritual &amp; Personal Formation</p>
+    </div>
+  </div>
+</footer>
+
+<!-- SAVE BAR -->
+<div class="save-bar">
+  <div class="save-notice" id="save-notice">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3.5" stroke="#c49c55" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Saved
+  </div>
+  <button class="save-btn" onclick="clearAll()">Clear</button>
+  <button class="save-btn primary" onclick="saveAll()">Save Responses</button>
+</div>
+
+<script>
+  // ── PROGRESS BAR ─────────────────────────────
+  function updateProgress() {
+    const doc = document.documentElement;
+    const scrolled = doc.scrollTop || document.body.scrollTop;
+    const total = doc.scrollHeight - doc.clientHeight;
+    const pct = total > 0 ? (scrolled / total) * 100 : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+    updateTracker();
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  // ── TRACKER ───────────────────────────────────
+  function updateTracker() {
+    const parts = ['part1','part2','part3'];
+    const ids   = ['tp1','tp2','tp3'];
+    const scroll = window.scrollY + 200;
+    let active = 0;
+    parts.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scroll) active = i;
+    });
+    ids.forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.classList.remove('active','complete');
+      if (i < active) el.classList.add('complete');
+      else if (i === active) el.classList.add('active');
+    });
+  }
+
+  // ── NAV ACTIVE ────────────────────────────────
+  function updateNav() {
+    const links = document.querySelectorAll('.nav-link');
+    const scroll = window.scrollY + 150;
+    const sections = ['part1','part2','part3','principles'];
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scroll) current = id;
+    });
+    links.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+
+  // ── CHECKLIST ─────────────────────────────────
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    saveAll();
+  }
+
+  // ── AUTOSAVE (debounced) ──────────────────────
+  let saveTimer;
+  function autosave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveAll, 800);
+  }
+
+  // ── SAVE TO LOCALSTORAGE ──────────────────────
+  function saveAll() {
+    const fields = [
+      'jethro-response','jonathan-response','paul-response','timothy-response',
+      't1-current','t1-gaps','t2-current','t2-gaps','t3-current','t3-gaps',
+      'n-mentor-name','n-mentor-action',
+      'n-peer-name','n-peer-action',
+      'n-mentee-name','n-mentee-action',
+      'n-inter-name','n-inter-action'
+    ];
+    const data = {};
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) data[id] = el.value;
+    });
+
+    // radio buttons
+    ['mentor','peer','mentee','inter'].forEach(role => {
+      const checked = document.querySelector(`input[name="s-${role}"]:checked`);
+      data[`s-${role}`] = checked ? checked.value : '';
+    });
+
+    // checkboxes
+    const checks = document.querySelectorAll('.check-item');
+    data.checks = Array.from(checks).map(c => c.classList.contains('checked'));
+
+    try {
+      localStorage.setItem('mtp-2-4-s1', JSON.stringify(data));
+      showSaved();
+    } catch(e) {}
+  }
+
+  // ── LOAD FROM LOCALSTORAGE ────────────────────
+  function loadAll() {
+    try {
+      const raw = localStorage.getItem('mtp-2-4-s1');
+      if (!raw) return;
+      const data = JSON.parse(raw);
+
+      Object.keys(data).forEach(key => {
+        if (key === 'checks' || key.startsWith('s-')) return;
+        const el = document.getElementById(key);
+        if (el) el.value = data[key];
+      });
+
+      ['mentor','peer','mentee','inter'].forEach(role => {
+        const val = data[`s-${role}`];
+        if (val) {
+          const r = document.querySelector(`input[name="s-${role}"][value="${val}"]`);
+          if (r) r.checked = true;
+        }
+      });
+
+      if (data.checks) {
+        const checks = document.querySelectorAll('.check-item');
+        data.checks.forEach((checked, i) => {
+          if (checks[i] && checked) checks[i].classList.add('checked');
+        });
+      }
+    } catch(e) {}
+  }
+
+  function showSaved() {
+    const n = document.getElementById('save-notice');
+    n.classList.add('show');
+    clearTimeout(window._saveNoteTimer);
+    window._saveNoteTimer = setTimeout(() => n.classList.remove('show'), 2000);
+  }
+
+  function clearAll() {
+    if (!confirm('Clear all your responses? This cannot be undone.')) return;
+    try { localStorage.removeItem('mtp-2-4-s1'); } catch(e) {}
+    location.reload();
+  }
+
+  // ── INIT ──────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    loadAll();
+    updateProgress();
+    updateNav();
+  });
+</script>
+</body>
+</html>
